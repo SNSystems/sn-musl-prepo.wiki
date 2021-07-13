@@ -127,5 +127,5 @@ $ cmake -G Ninja                                                                
 $ ninja pstore-write
 ```
 
-To check the functionality of the pstore-write, We could follow a procedure like the one on the pstore project [readme](https://github.com/SNSystems/pstore#using-the-read-and-write-utilities). I checked and all steps work fine.
+To check the functionality of the pstore-write, we could follow a procedure like the one on the pstore project [readme](https://github.com/SNSystems/pstore#using-the-read-and-write-utilities). I checked and all steps work fine.
 
