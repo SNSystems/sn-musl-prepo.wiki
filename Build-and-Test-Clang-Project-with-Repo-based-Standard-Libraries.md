@@ -38,6 +38,7 @@ $ cmake -G Ninja                                                     \
       -DLLVM_TOOL_CLANG_TOOLS_EXTRA_BUILD=OFF                        \
       -DLLVM_ENABLE_PIC=OFF                                          \
       -DLLVM_ENABLE_PLUGINS=OFF                                      \
+      -DLLVM_ENABLE_UNWIND_TABLES=OFF                                \
       -DCMAKE_TOOLCHAIN_FILE=$(LLVM_REPO)/llvm/utils/repo/repo.cmake \
       -DCMAKE_CXX_COMPILER=$(LLVM_REPO)/build/bin/clang++            \
       -DCMAKE_C_COMPILER=$(LLVM_REPO)/build/bin/clang                \
