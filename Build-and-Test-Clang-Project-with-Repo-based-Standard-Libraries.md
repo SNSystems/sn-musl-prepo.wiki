@@ -55,9 +55,9 @@ $ ninja check-clang
 ```
 Testing Time: 44.61s
   Unsupported      :   680
-  Passed           : 20355
+  Passed           : 20342
   Expectedly Failed:    22
-  Failed           :   328
+  Failed           :   342
 ```
 
 There are 13 test failures which are caused by the the [weak_alias issue]( https://github.com/SNSystems/musl-prepo/issues/8) of environ global variable. The rest of tests failed since the bin/c-index-test project uses the `dladdr` function. The `dladdr` function is a programming interface to dynamic linking loader. Since we are targeted on the static standard C/C++ libraries build and not support dynamic linking yet, these tests are not supported yet.
