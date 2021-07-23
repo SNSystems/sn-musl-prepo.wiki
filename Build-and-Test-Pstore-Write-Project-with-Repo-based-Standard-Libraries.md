@@ -33,6 +33,8 @@ $ cmake -D musl=Yes                                                      \
 	-D LIBUNWIND_ENABLE_STATIC=Yes                                   \
         -D LLVM_ENABLE_UNWIND_TABLES=OFF                                 \
 	-D CMAKE_TOOLCHAIN_FILE=$(TOOLCHAIN_FILE)                        \
+        -D CMAKE_CXX_COMPILER=$(LLVM_BUILD)/bin/clang++                  \
+        -D CMAKE_C_COMPILER=$(LLVM_BUILD)/bin/clang                      \
 	-D CMAKE_INSTALL_PREFIX=$(LLVM)                                  \
         -D musl_install=$(MUSL)                                          \
 	../libunwind
@@ -55,6 +57,8 @@ $ cmake  -D musl=Yes                                                     \
 	 -D COMPILER_RT_BUILD_PROFILE=OFF                                \
          -D LLVM_ENABLE_UNWIND_TABLES=OFF                                \
          -D CMAKE_TOOLCHAIN_FILE=$(TOOLCHAIN_FILE)                       \
+         -D CMAKE_CXX_COMPILER=$(LLVM_BUILD)/bin/clang++                 \
+         -D CMAKE_C_COMPILER=$(LLVM_BUILD)/bin/clang                     \
          -D CMAKE_INSTALL_PREFIX=$(LLVM)                                 \
          -D musl_install=$(MUSL)                                         \
 	 ../compiler-rt
@@ -75,6 +79,8 @@ $ cmake -D musl=Yes                                                         \
 	-D LIBCXXABI_ENABLE_STATIC=Yes                                      \
         -D LLVM_ENABLE_UNWIND_TABLES=OFF                                    \
 	-D CMAKE_TOOLCHAIN_FILE=$(TOOLCHAIN_FILE)                           \
+        -D CMAKE_CXX_COMPILER=$(LLVM_BUILD)/bin/clang++                     \
+        -D CMAKE_C_COMPILER=$(LLVM_BUILD)/bin/clang                         \
 	-D CMAKE_INSTALL_PREFIX=$(LLVM)                                     \
         -D musl_install=$(MUSL)                                             \
 	../libcxxabi
@@ -94,6 +100,8 @@ $ cmake -D musl=Yes                                                        \
         -D LIBCXX_HAS_MUSL_LIBC=ON                                         \
         -D LLVM_ENABLE_UNWIND_TABLES=OFF                                   \
    	-D CMAKE_TOOLCHAIN_FILE=$(TOOLCHAIN_FILE)                          \
+        -D CMAKE_CXX_COMPILER=$(LLVM_BUILD)/bin/clang++                    \
+        -D CMAKE_C_COMPILER=$(LLVM_BUILD)/bin/clang                        \
 	-D CMAKE_INSTALL_PREFIX=$(LLVM)                                    \
         -D musl_install=$(MUSL)                                            \
 	../libcxx
@@ -117,12 +125,12 @@ $ cmake -G Ninja                                                                
     -DLLVM_ENABLE_PROJECTS="pstore"                                               \
     -DPSTORE_ENABLE_BROKER=OFF                                                    \
     -DLLVM_ENABLE_UNWIND_TABLES=OFF                                               \
-    -DCMAKE_TOOLCHAIN_FILE=~/github/llvm-project-prepo/llvm/utils/repo/repo.cmake \
-    -DCMAKE_CXX_COMPILER=~/github/llvm-project-prepo/build/bin/clang++            \
-    -DCMAKE_C_COMPILER=~/github/llvm-project-prepo/build/bin/clang                \
-    -Dutils_dir=~/github/llvm-project-prepo/llvm/utils/repo                       \
-    -Dllvm_install=~/LLVM                                                         \
-    -Dmusl_install=~/musl                                                         \
+    -DCMAKE_TOOLCHAIN_FILE=$(TOOLCHAIN_FILE)                                      \
+    -DCMAKE_CXX_COMPILER=$(LLVM_BUILD)/bin/clang++                                \
+    -DCMAKE_C_COMPILER=$(LLVM_BUILD)/bin/clang                                    \
+    -Dutils_dir=$(LLVM_REPO)/llvm/utils/repo                                      \
+    -Dllvm_install=$(LLVM)                                                        \
+    -Dmusl_install=$(MUSL)                                                        \
     ../llvm
 $ ninja pstore-write
 ```
